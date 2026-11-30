@@ -21,12 +21,9 @@ body {
     background: #000 url("bg.png") center center / cover no-repeat fixed;
     color: #fff;
     margin: 0;
-    min-height: 100vh;
 }
 
-/* =====================================
-   BACK BUTTON
-===================================== */
+/* BACK */
 .back-home {
     position: fixed;
     top: 20px;
@@ -53,9 +50,7 @@ body {
     transform: translateY(-1px);
 }
 
-/* =====================================
-   MAIN PANEL
-===================================== */
+/* MAIN PANEL */
 .main-panel {
     background: rgba(8,8,8,0.76);
     border: 1px solid rgba(255,255,255,0.09);
@@ -63,9 +58,7 @@ body {
     backdrop-filter: blur(16px);
 }
 
-/* =====================================
-   LEFT SLIDER
-===================================== */
+/* LEFT SLIDER */
 .slider-side {
     position: relative;
     overflow: hidden;
@@ -75,41 +68,82 @@ body {
 .slider-container {
     width: 100%;
     height: 100%;
-    min-height: 600px;
+    min-height: 650px;
     position: relative;
     overflow: hidden;
 }
 
-.slider-img {
+/* SLIDES */
+.slide-item {
     position: absolute;
     inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.slide-item.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* DASH ABOVE SLIDE */
+.dashboard-preview {
+    width: 100%;
+    height: 145px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-preview img {
+    max-width: 78%;
+    max-height: 140px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* SLIDE BELOW DASH */
+.slide-preview {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide-preview img {
     width: 100%;
     height: 100%;
+    max-height: 420px;
     object-fit: contain;
     object-position: center;
-    padding: 32px;
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
 }
 
-.slider-img.active {
-    opacity: 1;
+/* RIGHT SIGNUP */
+.signup-side {
+    min-width: 0;
 }
 
-/* =====================================
-   LOGO RIGHT
-===================================== */
+/* LOGO */
 .signup-logo {
     display: block;
-    width: 100px;
-    height: 100px;
+    width: 110px;
+    height: 110px;
     object-fit: contain;
     margin: 0 auto 24px;
 }
 
-/* =====================================
-   INPUTS
-===================================== */
+/* INPUT */
 .signup-input {
     background: rgba(255,255,255,0.045);
     border: 1px solid rgba(255,255,255,0.10);
@@ -137,12 +171,9 @@ input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
     -webkit-text-fill-color: #fff;
     -webkit-box-shadow: 0 0 0 1000px #111114 inset;
-    transition: background-color 9999s ease-in-out 0s;
 }
 
-/* =====================================
-   SIGNUP BUTTON
-===================================== */
+/* BUTTON */
 .signup-button {
     background: #f5f5f5;
     color: #080808;
@@ -154,22 +185,16 @@ input:-webkit-autofill:focus {
     transform: translateY(-1px);
 }
 
-.signup-button:active {
-    transform: scale(.99);
-}
-
 .signup-button:disabled {
     opacity: .6;
     cursor: not-allowed;
     transform: none;
 }
 
-/* =====================================
-   RESPONSIVE
-===================================== */
+/* RESPONSIVE */
 @media (max-width: 767px) {
-
     body {
+        min-height: 100vh;
         background-attachment: scroll;
         overflow-y: auto;
     }
@@ -201,9 +226,7 @@ input:-webkit-autofill:focus {
 
 <body class="min-h-screen flex items-center justify-center p-4 relative">
 
-<!-- =====================================
-     BACK BUTTON
-===================================== -->
+<!-- BACK TO INDEX -->
 <a href="./index.html" class="back-home">
     <i data-lucide="arrow-left" class="w-4 h-4"></i>
     <span>Back</span>
@@ -214,58 +237,56 @@ input:-webkit-autofill:focus {
     Trade &bull; Analyze &bull; Grow
 </div>
 
-
-<!-- =====================================
-     MAIN CONTAINER
-===================================== -->
+<!-- MAIN CONTAINER -->
 <main class="relative z-10 flex min-h-screen w-full items-center justify-center md:p-8">
 
-    <div class="main-panel grid w-full max-w-[1200px] grid-cols-1 overflow-hidden md:min-h-[720px] md:grid-cols-2 md:rounded-[28px] md:border">
+    <div class="main-panel grid w-full max-w-[1200px] grid-cols-1 overflow-hidden md:min-h-[720px] md:grid-cols-2 md:rounded-[28px]">
 
-
-        <!-- =================================
-             LEFT : IMAGE SLIDER
-        ================================= -->
+        <!-- LEFT : SLIDER -->
         <section class="slider-side hidden md:block">
 
             <div class="slider-container">
 
-                <img
-                    src="slide1.png"
-                    alt="Aurion Preview 1"
-                    class="slider-img active"
-                    onerror="this.style.display='none'"
-                >
+                <!-- SLIDE 1 : DASH PRIME + SLIDE 1 -->
+                <div class="slide-item active">
 
-                <img
-                    src="slide2.png"
-                    alt="Aurion Preview 2"
-                    class="slider-img"
-                    onerror="this.style.display='none'"
-                >
+                    <div class="dashboard-preview">
+                        <img src="dashprime.png" alt="Dash Prime">
+                    </div>
+
+                    <div class="slide-preview">
+                        <img src="slide1.png" alt="Aurion Prime Preview">
+                    </div>
+
+                </div>
+
+                <!-- SLIDE 2 : DASH FLOW + SLIDE 2 -->
+                <div class="slide-item">
+
+                    <div class="dashboard-preview">
+                        <img src="dashflow.png" alt="Dash Flow">
+                    </div>
+
+                    <div class="slide-preview">
+                        <img src="slide2.png" alt="Aurion Flow Preview">
+                    </div>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- =================================
-             RIGHT : SIGN UP FORM
-        ================================= -->
+        <!-- RIGHT : SIGNUP -->
         <section class="signup-side flex items-center justify-center px-6 py-12 sm:px-12">
 
             <div class="w-full max-w-sm">
 
-
                 <!-- LOGO -->
                 <div class="flex justify-center">
-                    <img
-                        src="logo.png"
-                        alt="Aurion Logo"
-                        class="signup-logo"
-                    >
+                    <img src="logo.png" alt="Aurion Logo" class="signup-logo">
                 </div>
-
 
                 <!-- TITLE -->
                 <h1 class="text-3xl font-semibold tracking-tight text-white">
@@ -276,23 +297,16 @@ input:-webkit-autofill:focus {
                     Join Aurion to enhance your trading.
                 </p>
 
-
-                <!-- =================================
-                     FORM
-                ================================= -->
+                <!-- FORM -->
                 <form id="signupForm" class="mt-8 space-y-5">
-
 
                     <!-- EMAIL -->
                     <div>
-                        <label
-                            for="email"
-                            class="mb-2 block text-sm font-medium text-zinc-300">
+                        <label for="email" class="mb-2 block text-sm font-medium text-zinc-300">
                             Email Address
                         </label>
 
                         <div class="signup-input flex items-center rounded-xl px-4 py-3">
-
                             <i data-lucide="mail" class="mr-3 h-4 w-4 flex-shrink-0 text-zinc-500"></i>
 
                             <input
@@ -303,21 +317,16 @@ input:-webkit-autofill:focus {
                                 autocomplete="email"
                                 placeholder="you@example.com"
                             >
-
                         </div>
                     </div>
 
-
                     <!-- USERNAME -->
                     <div>
-                        <label
-                            for="username"
-                            class="mb-2 block text-sm font-medium text-zinc-300">
+                        <label for="username" class="mb-2 block text-sm font-medium text-zinc-300">
                             Username
                         </label>
 
                         <div class="signup-input flex items-center rounded-xl px-4 py-3">
-
                             <i data-lucide="user" class="mr-3 h-4 w-4 flex-shrink-0 text-zinc-500"></i>
 
                             <input
@@ -328,21 +337,16 @@ input:-webkit-autofill:focus {
                                 autocomplete="username"
                                 placeholder="Choose a username"
                             >
-
                         </div>
                     </div>
 
-
                     <!-- PASSWORD -->
                     <div>
-                        <label
-                            for="password"
-                            class="mb-2 block text-sm font-medium text-zinc-300">
+                        <label for="password" class="mb-2 block text-sm font-medium text-zinc-300">
                             Password
                         </label>
 
                         <div class="signup-input relative flex items-center rounded-xl px-4 py-3">
-
                             <i data-lucide="lock" class="mr-3 h-4 w-4 flex-shrink-0 text-zinc-500"></i>
 
                             <input
@@ -358,45 +362,31 @@ input:-webkit-autofill:focus {
                             <button
                                 type="button"
                                 id="togglePassword"
-                                aria-label="Show password"
-                                class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-zinc-500 transition hover:text-white">
-
+                                class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-zinc-500 transition hover:text-white"
+                            >
                                 <i data-lucide="eye" class="h-[18px] w-[18px]"></i>
-
                             </button>
-
                         </div>
                     </div>
 
-
-                    <!-- SIGN UP BUTTON -->
+                    <!-- SIGN UP -->
                     <button
                         type="submit"
                         id="submitBtn"
-                        class="signup-button w-full rounded-xl py-3 text-sm font-semibold">
-
+                        class="signup-button w-full rounded-xl py-3 text-sm font-semibold"
+                    >
                         Sign Up
-
                     </button>
 
                 </form>
 
-
-                <!-- LOGIN LINK -->
+                <!-- LOGIN -->
                 <p class="mt-8 text-center text-sm text-zinc-500">
-
                     Already have an account?
-
-                    <a
-                        href="login.html"
-                        class="font-medium text-white underline-offset-4 hover:underline">
-
+                    <a href="login.html" class="font-medium text-white underline-offset-4 hover:underline">
                         Log in
-
                     </a>
-
                 </p>
-
 
             </div>
 
@@ -407,57 +397,36 @@ input:-webkit-autofill:focus {
 </main>
 
 
-<!-- =====================================
-     SCRIPT
-===================================== -->
 <script>
-/* ICON */
-function renderIcons() {
-    if (window.lucide) {
-        lucide.createIcons();
-    }
-}
-
-renderIcons();
-
+lucide.createIcons();
 
 /* =====================================
-   AUTO SLIDER
+   SLIDER
+   Dash + slide berganti bersamaan
 ===================================== */
-const slides = document.querySelectorAll(".slider-img");
+const slides = document.querySelectorAll(".slide-item");
 let currentSlide = 0;
 
 if (slides.length > 1) {
-
     setInterval(() => {
-
         slides[currentSlide].classList.remove("active");
 
         currentSlide = (currentSlide + 1) % slides.length;
 
         slides[currentSlide].classList.add("active");
-
     }, 5000);
-
 }
 
-
 /* =====================================
-   SHOW / HIDE PASSWORD
+   PASSWORD TOGGLE
 ===================================== */
 const passwordInput = document.getElementById("password");
 const toggleBtn = document.getElementById("togglePassword");
 
 toggleBtn.addEventListener("click", () => {
-
     const show = passwordInput.type === "password";
 
     passwordInput.type = show ? "text" : "password";
-
-    toggleBtn.setAttribute(
-        "aria-label",
-        show ? "Hide password" : "Show password"
-    );
 
     toggleBtn.innerHTML = `
         <i data-lucide="${show ? "eye-off" : "eye"}"
@@ -465,10 +434,8 @@ toggleBtn.addEventListener("click", () => {
         </i>
     `;
 
-    renderIcons();
-
+    lucide.createIcons();
 });
-
 
 /* =====================================
    REGISTER API
@@ -478,101 +445,48 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzMYg1pTNUbEJWJSKtwifnP
 const form = document.getElementById("signupForm");
 const submitBtn = document.getElementById("submitBtn");
 
-
-function setLoading(loading) {
-
-    submitBtn.disabled = loading;
-
-    submitBtn.textContent = loading
-        ? "Creating Account..."
-        : "Sign Up";
-
-}
-
-
-/* SUBMIT */
 form.addEventListener("submit", async (e) => {
-
     e.preventDefault();
 
     const email = document.getElementById("email").value.trim();
     const username = document.getElementById("username").value.trim();
     const password = passwordInput.value;
 
-
     if (!email || !username || !password) {
-
         alert("Email, username, dan password wajib diisi.");
-
         return;
-
     }
 
-
-    setLoading(true);
-
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Creating Account...";
 
     try {
-
-        const isGas = API_URL.includes("script.google.com");
-
         const response = await fetch(API_URL, {
-
             method: "POST",
-
-            headers: isGas
-                ? {}
-                : {
-                    "Content-Type": "application/json",
-                    "ngrok-skip-browser-warning": "true"
-                },
-
             body: JSON.stringify({
-
                 action: "register",
-
                 email: email,
-
                 username: username,
-
                 password: password
-
             })
-
         });
-
 
         const data = await response.json();
 
-
-        if (response.ok && data.status === "success") {
-
+        if (data.status === "success") {
             alert("Akun berhasil dibuat! Silakan login.");
-
             window.location.href = "login.html";
-
-            return;
-
+        } else {
+            alert(data.message || "Pendaftaran gagal.");
         }
 
-
-        alert(data.message || "Pendaftaran gagal. Silakan coba lagi.");
-
-
     } catch (error) {
-
         console.error("Signup error:", error);
-
-        alert(
-            "Tidak dapat memastikan hasil pendaftaran. " +
-            "Periksa koneksi, lalu coba login sebelum mendaftar ulang."
-        );
-
+        alert("Gagal terhubung ke server. Silakan coba lagi.");
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign Up";
     }
-
-
-    setLoading(false);
-
 });
 </script>
 

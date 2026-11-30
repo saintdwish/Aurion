@@ -4,232 +4,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aurion | Login</title>
+<title>AURION | Login</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background: #030303 url("bg.png") center center / cover no-repeat fixed;
-    overflow: hidden;
+    color: white;
+    margin: 0;
 }
 
-.bg-cosmic {
-    display: none;
+/* ================================
+   BACK BUTTON
+================================ */
+.back-home {
+    position: fixed;
+    top: 20px;
+    left: 22px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(10,10,10,0.55);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #d1d5db;
+    font-size: 12px;
+    text-decoration: none;
+    backdrop-filter: blur(12px);
+    transition: .25s;
 }
 
+.back-home:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.35);
+    color: white;
+}
+
+/* ================================
+   MAIN CONTAINER
+================================ */
 .glass-panel {
-    background: rgba(15, 15, 15, 0.6);
-    backdrop-filter: blur(24px);
-    border: 1px solid rgba(255,255,255,0.08);
-    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    background: rgba(8,8,8,0.76);
+    border: 1px solid rgba(255,255,255,0.09);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    backdrop-filter: blur(16px);
 }
 
-/* LEFT IMAGE SLIDER - RATIO 1693 x 1067 */
+/* ================================
+   LEFT SLIDER
+================================ */
 .slider-container {
-    aspect-ratio: 1693 / 1067;
-    width: min(100%, 560px);
-    height: auto;
-    max-height: 440px;
-    flex: 0 1 auto;
+    width: 100%;
+    max-width: 650px;
+    height: 100%;
+    min-height: 500px;
     position: relative;
     margin: auto;
-    overflow: visible;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
+    overflow: hidden;
 }
 
 .slide-item {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 30px;
     opacity: 0;
-    transition: opacity 1s ease-in-out;
-    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
 }
 
 .slide-item.active {
     opacity: 1;
-    pointer-events: auto;
+    visibility: visible;
 }
 
-/* Base slide images */
-.base-img {
-    position: absolute;
-    inset: 0;
+/* DASH IMAGE - DI ATAS SCREENSHOT */
+.dashboard-preview {
+    width: 100%;
+    max-height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dashboard-preview img {
+    max-width: 75%;
+    max-height: 135px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* SLIDE IMAGE - DI BAWAH DASHBOARD */
+.slide-preview {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide-preview img {
     width: 100%;
     height: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* ================================
+   LOGIN PANEL
+================================ */
+.login-side {
+    min-width: 0;
+}
+
+.login-logo {
+    width: 110px;
+    height: 110px;
+    display: block;
+    margin: 0 auto 22px;
     object-fit: contain;
 }
 
-/* Dashflow / Dashprime */
-.overlay-img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 94%;
-    height: 94%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    filter: none;
-}
-
-/* Logo above welcome */
-.welcome-logo {
-    width: 72px;
-    height: 72px;
-    object-fit: contain;
-    margin-bottom: 18px;
-}
-
-/* Back button */
-.back-home {
-    position: fixed;
-    top: 24px;
-    left: 24px;
-    z-index: 50;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    color: #d5dbe1;
-    background: rgba(12,13,15,0.55);
-    border: 1px solid rgba(220,230,240,0.18);
-    border-radius: 999px;
-    font-size: 12px;
+.welcome-text {
+    color: #c4cbd5;
+    font-size: 13px;
     font-weight: 600;
-    text-decoration: none;
-    backdrop-filter: blur(12px);
-    transition: all 0.2s ease;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
 }
 
-.back-home:hover {
-    color: #fff;
-    border-color: rgba(220,230,240,0.4);
-    background: rgba(255,255,255,0.08);
+/* INPUT */
+.custom-input {
+    background: #e8efff;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #111827;
+    transition: .25s;
+}
+
+.custom-input:focus-within {
+    border-color: #cbd5e1;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.06);
+}
+
+.custom-input input {
+    color: #111827;
+    outline: none;
+    background: transparent;
+    width: 100%;
+}
+
+.custom-input input::placeholder {
+    color: #6b7280;
+}
+
+/* LOGIN BUTTON */
+.login-button {
+    background: linear-gradient(110deg, #f3f4f6, #d1d5db);
+    color: #111111;
+    transition: .25s;
+}
+
+.login-button:hover {
+    background: linear-gradient(110deg, #ffffff, #e5e7eb);
     transform: translateY(-1px);
 }
 
-/* Input */
-.custom-input {
-    background: rgba(255,255,255,0.03);
+.login-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ================================
+   WORKSPACE MODAL
+================================ */
+.workspace-card {
+    background: #0a0a0a;
     border: 1px solid rgba(255,255,255,0.1);
-    transition: all 0.3s ease;
+    transition: .3s;
 }
 
-.custom-input:focus {
-    outline: none;
-    border-color: rgba(255,255,255,0.3);
-    background: rgba(255,255,255,0.05);
+.workspace-card:hover {
+    transform: translateY(-3px);
 }
 
-@media (min-width: 768px) {
-    .slider-container {
-        max-height: 440px;
-    }
-}
-
+/* ================================
+   RESPONSIVE
+================================ */
 @media (max-width: 767px) {
     body {
-        overflow-y: auto;
         min-height: 100vh;
-    }
-
-    .glass-panel {
-        height: auto !important;
-        min-height: calc(100vh - 2rem);
-    }
-
-    .slider-container {
-        max-height: 420px;
-        width: 100%;
+        overflow-y: auto;
+        background-attachment: scroll;
     }
 
     .back-home {
         top: 12px;
         left: 12px;
     }
+
+    .glass-panel {
+        height: auto !important;
+        min-height: calc(100vh - 24px);
+        margin-top: 48px;
+        margin-bottom: 12px;
+        border-radius: 24px;
+    }
+
+    .login-logo {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 16px;
+    }
+
+    .login-side {
+        padding: 35px 24px !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .slider-container {
+        min-height: 550px;
+    }
+
+    .slide-item {
+        padding: 32px;
+        gap: 20px;
+    }
+
+    .dashboard-preview {
+        max-height: 150px;
+    }
+
+    .slide-preview img {
+        max-height: 390px;
+    }
 }
 </style>
 </head>
 
-<body class="h-screen flex items-center justify-center p-4 relative text-white">
+<body class="min-h-screen flex items-center justify-center p-4 relative">
 
-<div class="bg-cosmic"></div>
-
-<!-- BACK TO INDEX -->
-<a href="index.html" class="back-home" aria-label="Kembali ke halaman utama">
+<!-- BACK -->
+<a href="index.html" class="back-home">
     <i data-lucide="arrow-left" class="w-4 h-4"></i>
     <span>Back</span>
 </a>
 
-<div class="absolute top-8 right-10 text-[10px] tracking-[0.3em] text-gray-500 font-semibold uppercase hidden md:block">
+<!-- TOP LABEL -->
+<div class="fixed top-7 right-8 text-[10px] tracking-[0.3em] text-gray-500 font-semibold uppercase hidden md:block">
     Trade &bull; Analyze &bull; Grow
 </div>
 
-<!-- MAIN CONTAINER -->
-<div class="glass-panel w-full max-w-[1200px] h-[750px] rounded-3xl overflow-hidden flex flex-col md:flex-row relative z-10 p-0 gap-0">
+<!-- MAIN -->
+<div class="glass-panel w-full max-w-[1200px] h-[750px] rounded-[28px] overflow-hidden flex flex-col md:flex-row relative z-10 p-0 gap-0">
 
-    <!-- LEFT : SLIDER -->
-    <div class="hidden md:flex flex-col w-[58%] flex-shrink-0 relative overflow-hidden justify-center items-center p-5 m-0">
+    <!-- LEFT SLIDER -->
+    <div class="hidden md:flex w-[58%] flex-shrink-0 relative overflow-hidden justify-center items-center p-0">
 
         <div class="slider-container">
 
-            <!-- SLIDE 1 : DASHFLOW -->
+            <!-- SLIDE 1 -->
             <div class="slide-item active">
-                <img src="slide1.png" class="base-img" alt="Slide 1">
 
-                <img src="dashflow.png" class="overlay-img" alt="Dashboard Flow">
+                <!-- DASH PRIME DI ATAS SLIDE 1 -->
+                <div class="dashboard-preview">
+                    <img src="dashprime.png" alt="Dash Prime">
+                </div>
+
+                <!-- SLIDE 1 DI BAWAH -->
+                <div class="slide-preview">
+                    <img src="slide1.png" alt="Aurion Prime Preview">
+                </div>
+
             </div>
 
-            <!-- SLIDE 2 : DASHPRIME -->
+            <!-- SLIDE 2 -->
             <div class="slide-item">
-                <img src="slide2.png" class="base-img" alt="Slide 2">
 
-                <img src="dashprime.png" class="overlay-img" alt="Dashboard Prime">
+                <!-- DASH FLOW DI ATAS SLIDE 2 -->
+                <div class="dashboard-preview">
+                    <img src="dashflow.png" alt="Dash Flow">
+                </div>
+
+                <!-- SLIDE 2 DI BAWAH -->
+                <div class="slide-preview">
+                    <img src="slide2.png" alt="Aurion Flow Preview">
+                </div>
+
             </div>
 
         </div>
     </div>
 
-    <!-- RIGHT : LOGIN -->
-    <div class="w-full md:flex-1 flex flex-col justify-center px-6 md:px-8">
 
-        <div class="mb-8">
+    <!-- RIGHT LOGIN -->
+    <div class="login-side w-full md:flex-1 flex flex-col justify-center px-8 md:px-12">
 
-            <!-- LOGO -->
-            <img src="logo.png"
-                 alt="Aurion Logo"
-                 class="welcome-logo">
+        <!-- LOGO -->
+        <img
+            src="logo.png"
+            alt="Aurion Logo"
+            class="login-logo"
+        >
 
-            <p class="text-[11px] text-gray-500 tracking-widest uppercase mb-2">
+        <!-- WELCOME -->
+        <div class="mb-8 text-center">
+
+            <p class="welcome-text">
                 Welcome to Aurion
             </p>
 
-            <h2 class="text-3xl font-semibold mb-2">
+            <h1 class="text-3xl md:text-[34px] font-semibold tracking-tight mb-3">
                 Log in to your account
-            </h2>
+            </h1>
 
             <p class="text-sm text-gray-400 leading-relaxed">
                 Access your Aurion Website.
             </p>
+
         </div>
 
-        <!-- LOGIN FORM -->
-        <form id="loginForm" class="space-y-4">
 
-            <!-- USERNAME OR EMAIL -->
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <i data-lucide="user" class="w-4 h-4 text-gray-500"></i>
-                </div>
+        <!-- FORM -->
+        <form id="loginForm" class="flex flex-col gap-4">
+
+            <!-- USERNAME / EMAIL -->
+            <div class="custom-input rounded-xl flex items-center px-4 py-3.5 gap-3">
+
+                <i data-lucide="user" class="w-4 h-4 text-gray-500 flex-shrink-0"></i>
 
                 <input
                     type="text"
@@ -237,14 +360,15 @@ body {
                     placeholder="Username or Email"
                     autocomplete="username"
                     required
-                    class="custom-input w-full rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-gray-500">
+                >
+
             </div>
 
+
             <!-- PASSWORD -->
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <i data-lucide="lock" class="w-4 h-4 text-gray-500"></i>
-                </div>
+            <div class="custom-input rounded-xl flex items-center px-4 py-3.5 gap-3">
+
+                <i data-lucide="lock" class="w-4 h-4 text-gray-500 flex-shrink-0"></i>
 
                 <input
                     type="password"
@@ -252,33 +376,37 @@ body {
                     placeholder="Password"
                     autocomplete="current-password"
                     required
-                    class="custom-input w-full rounded-xl pl-10 pr-10 py-3 text-sm text-white placeholder-gray-500">
+                >
 
-                <button
-                    type="button"
-                    onclick="togglePassword()"
-                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-white transition">
-
+                <button type="button" id="togglePassword" class="text-gray-500 hover:text-gray-900 flex-shrink-0">
                     <i data-lucide="eye" class="w-4 h-4"></i>
                 </button>
+
             </div>
 
-            <!-- LOGIN BUTTON -->
+
+            <!-- ERROR -->
+            <p id="errorMsg" class="text-red-400 text-xs text-center hidden"></p>
+
+
+            <!-- LOGIN -->
             <button
                 type="submit"
                 id="submitBtn"
-                class="w-full bg-gradient-to-r from-gray-100 to-gray-300 text-black font-semibold rounded-xl py-3 text-sm mt-6 flex items-center justify-center gap-2 hover:from-white hover:to-gray-200 transition shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                class="login-button w-full rounded-xl py-3.5 mt-2 font-semibold text-sm flex items-center justify-center gap-2">
 
-                Login
+                <span>Login</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+
             </button>
 
         </form>
 
+
         <!-- SIGN UP -->
         <p class="text-center text-xs text-gray-500 mt-8">
             Don't have an account?
-            <a href="signup.html" class="text-white hover:underline font-medium transition">
+            <a href="signup.html" class="text-white hover:underline font-semibold">
                 Sign Up
             </a>
         </p>
@@ -289,12 +417,13 @@ body {
 
 <!-- WORKSPACE MODAL -->
 <div id="workspaceModal"
-     class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden transition-opacity duration-300 px-4">
+     class="fixed inset-0 z-[200] flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
 
-    <div class="bg-[#0a0a0a] border border-white/10 rounded-2xl w-full max-w-3xl p-6 md:p-8 relative shadow-[0_0_50px_rgba(0,0,0,0.8)]">
+    <div class="bg-[#0a0a0a] border border-white/10 rounded-2xl w-full max-w-3xl p-6 md:p-8 relative shadow-2xl">
 
         <!-- CLOSE -->
         <button
+            type="button"
             onclick="document.getElementById('workspaceModal').classList.add('hidden')"
             class="absolute top-4 right-4 p-2 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition">
 
@@ -312,50 +441,52 @@ body {
             </p>
         </div>
 
-        <!-- WORKSPACE OPTIONS -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-            <!-- AURION PRIME -->
+        <!-- WORKSPACES -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <!-- PRIME -->
             <div
                 onclick="window.location.href='https://saintdwish.github.io/dashboard.html'"
-                class="group relative bg-gradient-to-b from-[#1a1508] to-[#0a0a0a] border border-yellow-500/30 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer transition-all duration-300 hover:border-yellow-500 hover:shadow-[0_0_30px_rgba(234,179,8,0.15)]">
+                class="workspace-card group bg-gradient-to-b from-[#1a1508] to-[#0a0a0a] border border-yellow-500/30 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer hover:border-yellow-500 hover:shadow-[0_0_25px_rgba(234,179,8,0.12)]">
 
-                <div class="w-full h-40 flex items-center justify-center mb-4">
+                <div class="w-full h-36 flex items-center justify-center mb-4">
                     <img
                         src="logoprime.png"
                         alt="Aurion Prime"
-                        class="max-h-full max-w-[200px] object-contain drop-shadow-[0_0_15px_rgba(234,179,8,0.3)] group-hover:scale-105 transition-transform duration-300">
+                        class="max-h-full max-w-[200px] object-contain">
                 </div>
 
                 <p class="text-sm text-gray-400 mb-6 flex-grow">
-                    Berbasis Analisa Teknikal &amp;<br>
+                    Technical Analysis &<br>
                     Market Structure
                 </p>
 
-                <div class="w-full py-2.5 rounded-full border border-yellow-500/50 text-yellow-500 font-medium text-sm transition-colors duration-300 group-hover:bg-yellow-500 group-hover:text-black group-hover:border-yellow-500">
-                    Select Aurion &rarr;
+                <div class="w-full py-2.5 rounded-full border border-yellow-500/50 text-yellow-500 font-medium text-sm group-hover:bg-yellow-500 group-hover:text-black transition">
+                    Select Aurion Prime →
                 </div>
             </div>
 
-            <!-- AURION FLOW -->
+
+            <!-- FLOW -->
             <div
                 onclick="window.location.href='https://saintdwish.github.io/aurionflow/'"
-                class="group relative bg-gradient-to-b from-[#111111] to-[#0a0a0a] border border-gray-500/30 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer transition-all duration-300 hover:border-gray-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]">
+                class="workspace-card group bg-gradient-to-b from-[#111111] to-[#0a0a0a] border border-gray-500/30 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer hover:border-gray-300 hover:shadow-[0_0_25px_rgba(255,255,255,0.08)]">
 
-                <div class="w-full h-40 flex items-center justify-center mb-4">
+                <div class="w-full h-36 flex items-center justify-center mb-4">
                     <img
                         src="logoflow.png"
                         alt="Aurion Flow"
-                        class="max-h-full max-w-[200px] object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] group-hover:scale-105 transition-transform duration-300">
+                        class="max-h-full max-w-[200px] object-contain">
                 </div>
 
                 <p class="text-sm text-gray-400 mb-6 flex-grow">
-                    Data Orderflow &amp;<br>
-                    Likuiditas Institusi
+                    Orderflow Data &<br>
+                    Institutional Liquidity
                 </p>
 
-                <div class="w-full py-2.5 rounded-full border border-gray-500/50 text-gray-300 font-medium text-sm transition-colors duration-300 group-hover:bg-white group-hover:text-black group-hover:border-white">
-                    Select Aurion Flow &rarr;
+                <div class="w-full py-2.5 rounded-full border border-gray-500/50 text-gray-300 font-medium text-sm group-hover:bg-white group-hover:text-black transition">
+                    Select Aurion Flow →
                 </div>
             </div>
 
@@ -364,69 +495,122 @@ body {
 </div>
 
 
-<!-- JAVASCRIPT -->
 <script>
 lucide.createIcons();
 
-/* AUTO SLIDER */
+/* =========================================
+   AUTO SLIDER
+========================================= */
 let currentSlide = 0;
 const slides = document.querySelectorAll('.slide-item');
 
-setInterval(() => {
-    slides[currentSlide].classList.remove('active');
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active');
-}, 4000);
-
-/* PASSWORD VISIBILITY */
-function togglePassword() {
-    const pwd = document.getElementById('password');
-    pwd.type = pwd.type === "password" ? "text" : "password";
+if (slides.length > 1) {
+    setInterval(() => {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }, 5000);
 }
 
-/* LOGIN */
+
+/* =========================================
+   PASSWORD TOGGLE
+========================================= */
+document.getElementById('togglePassword').addEventListener('click', function() {
+    const passwordInput = document.getElementById('password');
+    const icon = this.querySelector('i');
+
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+    } else {
+        passwordInput.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+    }
+
+    lucide.createIcons();
+});
+
+
+/* =========================================
+   LOGIN API
+========================================= */
 document.getElementById('loginForm').addEventListener('submit', async function(e) {
     e.preventDefault();
 
     const identifier = document.getElementById('identifier').value.trim();
     const password = document.getElementById('password').value;
     const btn = document.getElementById('submitBtn');
+    const errMsg = document.getElementById('errorMsg');
 
-    const API_URL = "https://enviable-auricular-erupt.ngrok-free.dev/api/login";
+    errMsg.classList.add('hidden');
+    errMsg.textContent = '';
 
-    const originalText = btn.innerHTML;
-    btn.innerHTML = "Authenticating...";
+    const originalHTML = btn.innerHTML;
+
     btn.disabled = true;
+    btn.innerHTML = '<i data-lucide="loader-circle" class="w-4 h-4 animate-spin"></i> Processing...';
+    lucide.createIcons();
+
+    // URL NGROK - SAMA DENGAN LOGIN YANG SUDAH BERHASIL
+    const API_URL_VPS = "https://enviable-umbilical-erupt.ngrok-free.dev";
 
     try {
-        const response = await fetch(API_URL, {
+        const response = await fetch(`${API_URL_VPS}/api/login`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'ngrok-skip-browser-warning': 'true'
             },
             body: JSON.stringify({
-                identifier: identifier,
-                username: identifier,
                 email: identifier,
                 password: password
             })
         });
 
-        const data = await response.json();
+        // Baca response sebagai text terlebih dahulu
+        const textData = await response.text();
+        let data;
 
-        if (data.status === "success") {
+        try {
+            data = JSON.parse(textData);
+        } catch (parseError) {
+            console.error('Response bukan JSON:', textData);
+            throw new Error('Server mengirim respons bukan JSON. Periksa koneksi Ngrok/server.');
+        }
+
+        if (!response.ok) {
+            throw new Error(data.message || `HTTP Error ${response.status}`);
+        }
+
+        if (data.status === 'success') {
+
+            // Simpan format session yang kompatibel
+            localStorage.setItem('sdw_token', data.token);
+            localStorage.setItem('db_user', data.user?.username || identifier);
+            localStorage.setItem('db_email', data.user?.email || identifier);
+            localStorage.setItem('db_role', data.user?.role || '');
+
+            // Simpan format sesi AURION
             localStorage.setItem('aurion_token', data.token);
-            localStorage.setItem('aurion_user', JSON.stringify(data.user));
+            localStorage.setItem('aurion_user', JSON.stringify(data.user || {}));
+
+            // Tampilkan pemilihan workspace
             document.getElementById('workspaceModal').classList.remove('hidden');
+
         } else {
-            alert(data.message || "Login gagal. Periksa username/email dan password.");
+            errMsg.textContent = data.message || 'Username/email atau password salah.';
+            errMsg.classList.remove('hidden');
         }
 
     } catch (error) {
-        alert("Terjadi kesalahan jaringan. Pastikan server VPS/Ngrok menyala.");
+        console.error('Login error:', error);
+
+        errMsg.textContent = error.message || 'Gagal terhubung ke server.';
+        errMsg.classList.remove('hidden');
+
     } finally {
-        btn.innerHTML = originalText;
+        btn.innerHTML = originalHTML;
         btn.disabled = false;
         lucide.createIcons();
     }

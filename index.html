@@ -48,19 +48,7 @@ body::before {
     inset: 0;
     z-index: -2;
     background:
-        linear-gradient(rgba(5,7,9,.83), rgba(5,7,9,.94)),
         url("bg.png") center center / cover no-repeat;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(170,185,200,.09), transparent 50%),
-        linear-gradient(90deg, transparent, rgba(255,255,255,.012), transparent);
 }
 
 /* NAVBAR */
@@ -88,14 +76,20 @@ body::after {
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 0;
+    width: 180px;
+    flex: 0 1 180px;
+    min-width: 0;
     text-decoration: none;
 }
 
 .logo img {
-    width: 43px;
-    height: 43px;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 60px;
     object-fit: contain;
+    object-position: left center;
 }
 
 .logo-text {
@@ -507,10 +501,8 @@ footer {
         padding: 12px 5%;
     }
 
-    .logo img {
-        width: 37px;
-        height: 37px;
-    }
+    .logo { width:155px; flex-basis:155px; }
+    .logo img { max-height:52px; }
 
     .logo-text {
         font-size: 17px;
@@ -619,10 +611,7 @@ footer {
         <a href="#perkenalan" class="logo">
             <img src="dash.png" alt="Aurion Logo">
 
-            <div class="logo-text">
-                AURION
-                <span>TRADING INTELLIGENCE</span>
-            </div>
+            
         </a>
 
         <button class="menu-toggle" id="menuToggle"
@@ -633,9 +622,9 @@ footer {
         <nav class="nav-menu" id="navMenu">
             <a href="#aurion">Aurion</a>
             <a href="#aurion-flow">Aurion Flow</a>
-            <a href="#langganan">Langganan</a>
+            <a href="langganan.html">Langganan</a>
             <a href="login.html" class="login">Login</a>
-            <a href="signup.html" class="get-started">Get Started ↗</a>
+            <a href="langganan.html" class="get-started">Get Started ↗</a>
         </nav>
 
     </div>
@@ -880,7 +869,7 @@ footer {
 
 
         <div class="section-navigation">
-            <a href="#langganan" class="btn btn-outline">
+            <a href="langganan.html" class="btn btn-outline">
                 Lihat Info Langganan ↓
             </a>
         </div>
@@ -917,7 +906,7 @@ footer {
 
             <div class="button-group">
 
-                <a href="signup.html" class="btn btn-primary">
+                <a href="langganan.html" class="btn btn-primary">
                     Get Started ↗
                 </a>
 

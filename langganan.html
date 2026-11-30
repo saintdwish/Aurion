@@ -88,8 +88,6 @@ body::after {
     justify-content:space-between;
 }
 
-/* IMAGE ONLY - 3:1 */
-
 .brand {
     display:flex;
     align-items:center;
@@ -182,7 +180,7 @@ body::after {
     line-height:1.9;
 }
 
-/* SECTION LABEL */
+/* SECTION */
 
 .section-title {
     display:flex;
@@ -378,7 +376,7 @@ body::after {
     border-color:white;
 }
 
-/* JOIN IB SECTION */
+/* JOIN IB */
 
 .join-section {
     margin-top:48px;
@@ -518,6 +516,10 @@ body::after {
 
 .broker-detail.active {
     display:block;
+}
+
+.broker-detail.hidden {
+    display:none;
 }
 
 .join-list-view.hidden {
@@ -760,7 +762,6 @@ footer {
 /* RESPONSIVE */
 
 @media(max-width:600px) {
-
     .nav-container {
         height:70px;
     }
@@ -878,12 +879,12 @@ footer {
 <header class="navbar">
     <div class="nav-container">
 
-        <!-- DASH IMAGE ONLY -->
-        <a href="index.html" class="brand">
+        <a href="./index.html" class="brand">
             <img src="dash.png" alt="AURION">
         </a>
 
-        <a href="index.html" class="back-link">
+        <!-- SELALU KEMBALI KE INDEX -->
+        <a href="./index.html" class="back-link">
             <i class="fa-solid fa-arrow-left"></i>
             Kembali
         </a>
@@ -914,9 +915,7 @@ footer {
     </div>
 
 
-    <!-- =================================
-         BAGIAN 1: PAKET LANGGANAN
-    ================================== -->
+    <!-- PAKET LANGGANAN -->
 
     <div class="section-title">
         PILIH PAKET LANGGANAN
@@ -964,36 +963,17 @@ footer {
             </h3>
 
             <ul class="feature-list">
-                <li>
-                    <i class="fa-solid fa-circle-check"></i>
-                    Mapping Zone
-                </li>
-
-                <li>
-                    <i class="fa-solid fa-circle-check"></i>
-                    Signal AI
-                </li>
-
-                <li>
-                    <i class="fa-solid fa-circle-check"></i>
-                    Video Edukasi
-                </li>
-
-                <li>
-                    <i class="fa-solid fa-circle-check"></i>
-                    Join Komunitas
-                </li>
+                <li><i class="fa-solid fa-circle-check"></i> Mapping Zone</li>
+                <li><i class="fa-solid fa-circle-check"></i> Signal AI</li>
+                <li><i class="fa-solid fa-circle-check"></i> Video Edukasi</li>
+                <li><i class="fa-solid fa-circle-check"></i> Join Komunitas</li>
             </ul>
 
             <a href="signup.html"
                class="package-button monthly-button">
-
                 <i class="fa-solid fa-crown"></i>
-
                 BERLANGGANAN SEKARANG
-
                 <i class="fa-solid fa-arrow-right"></i>
-
             </a>
 
         </div>
@@ -1036,50 +1016,25 @@ footer {
             </h3>
 
             <ul class="feature-list">
-                <li>
-                    <i class="fa-solid fa-circle-check"></i>
-                    Mapping Zone
-                </li>
-
-                <li>
-                    <i class="fa-solid fa-circle-check"></i>
-                    Signal AI
-                </li>
-
-                <li>
-                    <i class="fa-solid fa-circle-check"></i>
-                    Video Edukasi
-                </li>
-
-                <li>
-                    <i class="fa-solid fa-circle-check"></i>
-                    Live BookMap
-                </li>
-
-                <li>
-                    <i class="fa-solid fa-circle-check"></i>
-                    Join Komunitas
-                </li>
+                <li><i class="fa-solid fa-circle-check"></i> Mapping Zone</li>
+                <li><i class="fa-solid fa-circle-check"></i> Signal AI</li>
+                <li><i class="fa-solid fa-circle-check"></i> Video Edukasi</li>
+                <li><i class="fa-solid fa-circle-check"></i> Live BookMap</li>
+                <li><i class="fa-solid fa-circle-check"></i> Join Komunitas</li>
             </ul>
 
             <a href="signup.html"
                class="package-button lifetime-button">
-
                 <i class="fa-solid fa-gem"></i>
-
                 BERLANGGANAN LIFETIME
-
                 <i class="fa-solid fa-arrow-right"></i>
-
             </a>
 
         </div>
     </article>
 
 
-    <!-- =================================
-         BAGIAN 2: JOIN IB GRATIS
-    ================================== -->
+    <!-- JOIN IB -->
 
     <section class="join-section" id="joinib">
 
@@ -1107,8 +1062,6 @@ footer {
 
             <div class="broker-list">
 
-                <!-- EXNESS -->
-
                 <button type="button"
                         class="broker-card exness"
                         onclick="openBroker('exness')">
@@ -1127,8 +1080,6 @@ footer {
                 </button>
 
 
-                <!-- HFM -->
-
                 <button type="button"
                         class="broker-card hfm"
                         onclick="openBroker('hfm')">
@@ -1146,8 +1097,6 @@ footer {
 
                 </button>
 
-
-                <!-- VALETAX -->
 
                 <button type="button"
                         class="broker-card valetax"
@@ -1177,10 +1126,11 @@ footer {
 
             <div class="detail-heading">
 
+                <!-- SEMUA PANAH DETAIL KEMBALI KE INDEX -->
                 <button class="back-button"
                         type="button"
-                        onclick="backToBrokers()"
-                        aria-label="Kembali ke daftar broker">
+                        onclick="goToIndex()"
+                        aria-label="Kembali ke halaman utama">
 
                     <i class="fa-solid fa-arrow-left"></i>
 
@@ -1246,34 +1196,23 @@ footer {
     </section>
 
 
-    <!-- =================================
-         BAGIAN 3: TRUST BADGES
-    ================================== -->
+    <!-- TRUST BADGES -->
 
     <div class="trust-card">
 
         <div class="trust-item">
             <i class="fa-solid fa-shield-halved"></i>
-            <p>
-                Pembayaran<br>
-                Aman & Terpercaya
-            </p>
+            <p>Pembayaran<br>Aman & Terpercaya</p>
         </div>
 
         <div class="trust-item">
             <i class="fa-solid fa-bolt"></i>
-            <p>
-                Akses Instan<br>
-                Setelah Pembayaran
-            </p>
+            <p>Akses Instan<br>Setelah Pembayaran</p>
         </div>
 
         <div class="trust-item">
             <i class="fa-solid fa-headset"></i>
-            <p>
-                Dukungan<br>
-                Admin 24/7
-            </p>
+            <p>Dukungan<br>Admin 24/7</p>
         </div>
 
     </div>
@@ -1364,6 +1303,8 @@ const brokers = {
 };
 
 
+/* BUKA DETAIL BROKER */
+
 function openBroker(id) {
 
     const broker = brokers[id];
@@ -1400,18 +1341,28 @@ function openBroker(id) {
 }
 
 
-function backToBrokers() {
+/* SEMUA TOMBOL BACK MENUJU INDEX.HTML */
 
-    document.getElementById("brokerDetail").classList.remove("active");
+function goToIndex() {
 
-    document.getElementById("joinListView").classList.remove("hidden");
-
-    document.getElementById("joinib").scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-    });
+    window.location.href = "./index.html";
 
 }
+
+
+/* PASTIKAN NAVIGASI TIDAK TERKUNCI */
+
+window.addEventListener("pageshow", function() {
+
+    const list = document.getElementById("joinListView");
+    const detail = document.getElementById("brokerDetail");
+
+    if (list && detail) {
+        list.classList.remove("hidden");
+        detail.classList.remove("active");
+    }
+
+});
 
 </script>
 

@@ -1,987 +1,619 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURION — Trading Intelligence</title>
+<title>AURION | Login</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --bg: #070809;
-    --panel: rgba(17,19,21,.78);
-    --silver: #dce0e4;
-    --muted: #92989f;
-    --border: rgba(210,220,230,.13);
-    --green: #35d69a;
-}
-
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
 }
 
 body {
     font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: #f5f6f7;
-    overflow-x: hidden;
-    line-height: 1.7;
+    background: #030303 url("bg.png") center center / cover no-repeat fixed;
+    color: white;
+    margin: 0;
 }
 
-/* BACKGROUND */
-
-body::before {
-    content: "";
+/* ================================
+   BACK BUTTON
+================================ */
+.back-home {
     position: fixed;
-    inset: 0;
-    z-index: -2;
-    background:
-        url("bg.png") center center / cover no-repeat;
-}
-
-/* NAVBAR */
-
-.navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    width: 100%;
-    background: rgba(7,8,9,.88);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border-bottom: 1px solid var(--border);
-}
-
-.nav-container {
-    max-width: 1250px;
-    margin: auto;
-    padding: 14px 28px;
+    top: 20px;
+    left: 22px;
+    z-index: 100;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 0;
-    width: 180px;
-    flex: 0 1 180px;
-    min-width: 0;
-    text-decoration: none;
-}
-
-.logo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 60px;
-    object-fit: contain;
-    object-position: left center;
-}
-
-.logo-text {
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    color: #f4f5f6;
-    line-height: 1.1;
-}
-
-.logo-text span {
-    display: block;
-    font-size: 9px;
-    letter-spacing: 5px;
-    color: #92999f;
-    font-weight: 500;
-    margin-top: 4px;
-}
-
-.nav-menu {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-}
-
-.nav-menu a {
-    text-decoration: none;
-    color: #aeb3b9;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(10,10,10,0.55);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #d1d5db;
     font-size: 12px;
-    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(12px);
     transition: .25s;
 }
 
-.nav-menu a:hover {
+.back-home:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.35);
     color: white;
 }
 
-.nav-menu .login {
-    color: white;
+/* ================================
+   MAIN CONTAINER
+================================ */
+.glass-panel {
+    background: rgba(8,8,8,0.76);
+    border: 1px solid rgba(255,255,255,0.09);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    backdrop-filter: blur(16px);
 }
 
-.nav-menu .get-started {
-    background: linear-gradient(135deg,#f2f3f4,#aeb4bb);
-    color: #090a0b;
-    padding: 11px 21px;
-    border-radius: 7px;
-    font-weight: 800;
-}
-
-.nav-menu .get-started:hover {
-    background: white;
-    color: #000;
-    transform: translateY(-2px);
-}
-
-.menu-toggle {
-    display: none;
-    background: transparent;
-    border: 1px solid var(--border);
-    color: white;
-    padding: 8px 11px;
-    border-radius: 6px;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-/* GLOBAL */
-
-.container {
-    width: min(1120px, 90%);
+/* ================================
+   LEFT SLIDER
+================================ */
+.slider-container {
+    width: 100%;
+    max-width: 650px;
+    height: 100%;
+    min-height: 500px;
+    position: relative;
     margin: auto;
-}
-
-section {
-    padding: 105px 0;
-}
-
-.section-label {
-    color: #aab2ba;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 23px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.section-label::before {
-    content: "";
-    width: 23px;
-    height: 1px;
-    background: #bfc7ce;
-}
-
-h1, h2, h3 {
-    line-height: 1.2;
-}
-
-.section-title {
-    font-size: clamp(32px,5vw,49px);
-    letter-spacing: -1.8px;
-    font-weight: 700;
-    max-width: 850px;
-}
-
-.section-description {
-    color: #a0a6ad;
-    font-size: 14px;
-    line-height: 2;
-    max-width: 790px;
-    margin-top: 24px;
-}
-
-.silver-text {
-    background: linear-gradient(110deg,#fff,#9da5ad,#e7e9eb);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-/* BUTTONS */
-
-.button-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 13px;
-    margin-top: 35px;
-}
-
-.btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 21px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: .25s;
-}
-
-.btn-primary {
-    background: linear-gradient(135deg,#f1f2f3,#aeb4bb);
-    color: #08090a;
-}
-
-.btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(220,230,240,.13);
-}
-
-.btn-secondary {
-    border: 1px solid rgba(210,220,230,.25);
-    color: #e1e4e7;
-    background: rgba(255,255,255,.025);
-}
-
-.btn-secondary:hover {
-    border-color: #dce0e4;
-    background: rgba(255,255,255,.07);
-}
-
-.btn-outline {
-    border: 1px solid rgba(210,220,230,.2);
-    color: #dce0e4;
-}
-
-/* INTRO */
-
-.intro {
-    min-height: 650px;
-    display: flex;
-    align-items: center;
-    position: relative;
-}
-
-.intro-content {
-    max-width: 850px;
-}
-
-.intro h1 {
-    font-size: clamp(43px,7vw,76px);
-    letter-spacing: -3px;
-    font-weight: 800;
-    line-height: 1.08;
-}
-
-.intro-description {
-    max-width: 740px;
-    margin-top: 28px;
-    color: #a4aab0;
-    font-size: 15px;
-    line-height: 2;
-}
-
-.intro-note {
-    color: #d0d4d8;
-    font-size: 13px;
-    margin-top: 24px;
-}
-
-/* PLATFORM SECTIONS */
-
-.platform-section {
-    border-top: 1px solid var(--border);
-}
-
-.platform-heading {
-    margin-bottom: 35px;
-}
-
-.platform-heading h2 {
-    font-size: clamp(30px,4.5vw,46px);
-    letter-spacing: -1.5px;
-}
-
-.platform-description {
-    color: #a4aab0;
-    font-size: 14px;
-    line-height: 2;
-    max-width: 850px;
-    margin-top: 22px;
-}
-
-/* FEATURES */
-
-.feature-list {
-    list-style: none;
-    margin-top: 30px;
-    display: grid;
-    gap: 17px;
-    max-width: 850px;
-}
-
-.feature-list li {
-    display: flex;
-    gap: 14px;
-    color: #c3c8cd;
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-.feature-list li::before {
-    content: "";
-    flex-shrink: 0;
-    width: 7px;
-    height: 7px;
-    background: #c4cbd1;
-    border-radius: 50%;
-    margin-top: 9px;
-}
-
-/* PREVIEW IMAGES */
-
-.preview-area {
-    margin-top: 48px;
-}
-
-.preview-heading {
-    font-size: 10px;
-    color: #858d95;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
-    font-weight: 700;
-}
-
-.preview-grid {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 20px;
-}
-
-.preview-card {
-    position: relative;
-    background: rgba(15,17,19,.85);
-    border: 1px solid var(--border);
-    border-radius: 12px;
     overflow: hidden;
+}
+
+.slide-item {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 30px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.slide-item.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* DASH IMAGE - DI ATAS SCREENSHOT */
+.dashboard-preview {
+    width: 100%;
+    max-height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dashboard-preview img {
+    max-width: 75%;
+    max-height: 135px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* SLIDE IMAGE - DI BAWAH DASHBOARD */
+.slide-preview {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide-preview img {
+    width: 100%;
+    height: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* ================================
+   LOGIN PANEL
+================================ */
+.login-side {
+    min-width: 0;
+}
+
+.login-logo {
+    width: 110px;
+    height: 110px;
+    display: block;
+    margin: 0 auto 22px;
+    object-fit: contain;
+}
+
+.welcome-text {
+    color: #c4cbd5;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+/* INPUT */
+.custom-input {
+    background: #e8efff;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #111827;
+    transition: .25s;
+}
+
+.custom-input:focus-within {
+    border-color: #cbd5e1;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.06);
+}
+
+.custom-input input {
+    color: #111827;
+    outline: none;
+    background: transparent;
+    width: 100%;
+}
+
+.custom-input input::placeholder {
+    color: #6b7280;
+}
+
+/* LOGIN BUTTON */
+.login-button {
+    background: linear-gradient(110deg, #f3f4f6, #d1d5db);
+    color: #111111;
+    transition: .25s;
+}
+
+.login-button:hover {
+    background: linear-gradient(110deg, #ffffff, #e5e7eb);
+    transform: translateY(-1px);
+}
+
+.login-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ================================
+   WORKSPACE MODAL
+================================ */
+.workspace-card {
+    background: #0a0a0a;
+    border: 1px solid rgba(255,255,255,0.1);
     transition: .3s;
 }
 
-.preview-card:hover {
-    border-color: rgba(220,230,240,.35);
-    transform: translateY(-4px);
+.workspace-card:hover {
+    transform: translateY(-3px);
 }
 
-.preview-card img {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-height: 190px;
-    object-fit: cover;
-    background: #101214;
-}
-
-.preview-caption {
-    padding: 14px 17px;
-    color: #aab0b6;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    border-top: 1px solid var(--border);
-}
-
-/* SECTION NAVIGATION */
-
-.section-navigation {
-    margin-top: 42px;
-    display: flex;
-    justify-content: flex-start;
-}
-
-/* SUBSCRIPTION */
-
-.subscription {
-    border-top: 1px solid var(--border);
-    padding: 110px 0;
-}
-
-.subscription-card {
-    position: relative;
-    overflow: hidden;
-    padding: 65px 45px;
-    border: 1px solid rgba(220,230,240,.19);
-    border-radius: 15px;
-    background:
-        linear-gradient(130deg,rgba(255,255,255,.075),transparent 60%),
-        rgba(14,16,18,.88);
-    text-align: center;
-}
-
-.subscription-card::before {
-    content: "";
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    background: rgba(180,195,210,.06);
-    filter: blur(90px);
-    top: -180px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.subscription-card > * {
-    position: relative;
-}
-
-.subscription-card h2 {
-    font-size: clamp(32px,5vw,45px);
-    letter-spacing: -1.5px;
-}
-
-.subscription-card p {
-    color: #a2a8ae;
-    font-size: 14px;
-    line-height: 2;
-    max-width: 650px;
-    margin: 20px auto 0;
-}
-
-.subscription-card .button-group {
-    justify-content: center;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 35px 0;
-    background: rgba(0,0,0,.3);
-}
-
-.footer-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.footer-logo {
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 3px;
-}
-
-.footer-logo span {
-    display: block;
-    font-size: 9px;
-    color: #838b93;
-    letter-spacing: 4px;
-    margin-top: 3px;
-}
-
-.disclaimer {
-    max-width: 580px;
-    color: #777f87;
-    font-size: 10px;
-    line-height: 1.9;
-    text-align: right;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:768px) {
-
-    .nav-container {
-        padding: 12px 5%;
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 767px) {
+    body {
+        min-height: 100vh;
+        overflow-y: auto;
+        background-attachment: scroll;
     }
 
-    .logo { width:155px; flex-basis:155px; }
-    .logo img { max-height:52px; }
-
-    .logo-text {
-        font-size: 17px;
+    .back-home {
+        top: 12px;
+        left: 12px;
     }
 
-    .menu-toggle {
-        display: block;
+    .glass-panel {
+        height: auto !important;
+        min-height: calc(100vh - 24px);
+        margin-top: 48px;
+        margin-bottom: 12px;
+        border-radius: 24px;
     }
 
-    .nav-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 12px 5% 20px;
-        background: rgba(8,10,11,.98);
-        border-bottom: 1px solid var(--border);
+    .login-logo {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 16px;
     }
 
-    .nav-menu.active {
-        display: flex;
-    }
-
-    .nav-menu a {
-        padding: 13px 5px;
-        border-bottom: 1px solid rgba(255,255,255,.05);
-    }
-
-    .nav-menu .get-started {
-        margin-top: 12px;
-        text-align: center;
-    }
-
-    section {
-        padding: 75px 0;
-    }
-
-    .intro {
-        min-height: 590px;
-    }
-
-    .intro h1 {
-        letter-spacing: -2px;
-    }
-
-    .preview-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .preview-card img {
-        min-height: 160px;
-    }
-
-    .subscription-card {
-        padding: 48px 23px;
-    }
-
-    .footer-content {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .disclaimer {
-        text-align: left;
+    .login-side {
+        padding: 35px 24px !important;
     }
 }
 
-@media(max-width:420px) {
-    .container {
-        width: 89%;
+@media (min-width: 768px) {
+    .slider-container {
+        min-height: 550px;
     }
 
-    .intro h1 {
-        font-size: 42px;
+    .slide-item {
+        padding: 32px;
+        gap: 20px;
     }
 
-    .section-title {
-        font-size: 32px;
+    .dashboard-preview {
+        max-height: 150px;
     }
 
-    .button-group {
-        flex-direction: column;
-    }
-
-    .button-group .btn {
-        width: 100%;
+    .slide-preview img {
+        max-height: 390px;
     }
 }
 </style>
 </head>
 
-<body>
+<body class="min-h-screen flex items-center justify-center p-4 relative">
 
-<!-- ==================================
-     HEADER / NAVBAR
-=================================== -->
+<!-- BACK -->
+<a href="index.html" class="back-home">
+    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+    <span>Back</span>
+</a>
 
-<header class="navbar">
-    <div class="nav-container">
+<!-- TOP LABEL -->
+<div class="fixed top-7 right-8 text-[10px] tracking-[0.3em] text-gray-500 font-semibold uppercase hidden md:block">
+    Trade &bull; Analyze &bull; Grow
+</div>
 
-        <a href="#perkenalan" class="logo">
-            <img src="dash.png" alt="Aurion Logo">
+<!-- MAIN -->
+<div class="glass-panel w-full max-w-[1200px] h-[750px] rounded-[28px] overflow-hidden flex flex-col md:flex-row relative z-10 p-0 gap-0">
 
-            
-        </a>
+    <!-- LEFT SLIDER -->
+    <div class="hidden md:flex w-[58%] flex-shrink-0 relative overflow-hidden justify-center items-center p-0">
 
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="Buka menu" aria-expanded="false">
-            ☰
-        </button>
+        <div class="slider-container">
 
-        <nav class="nav-menu" id="navMenu">
-            <a href="#aurion">Aurion</a>
-            <a href="#aurion-flow">Aurion Flow</a>
-            <a href="langganan.html">Langganan</a>
-            <a href="login.html" class="login">Login</a>
-            <a href="langganan.html" class="get-started">Get Started ↗</a>
-        </nav>
+            <!-- SLIDE 1 -->
+            <div class="slide-item active">
 
-    </div>
-</header>
+                <!-- DASH PRIME DI ATAS SLIDE 1 -->
+                <div class="dashboard-preview">
+                    <img src="dashprime.png" alt="Dash Prime">
+                </div>
 
+                <!-- SLIDE 1 DI BAWAH -->
+                <div class="slide-preview">
+                    <img src="slide1.png" alt="Aurion Prime Preview">
+                </div>
 
-<main>
-
-<!-- ==================================
-     BAGIAN 1: PERKENALAN
-=================================== -->
-
-<section class="intro" id="perkenalan">
-    <div class="container">
-
-        <div class="intro-content">
-
-            <div class="section-label">
-                PREVIEW WEB • DUA PLATFORM SINYAL
             </div>
 
-            <h1>
-                Kenalan dengan<br>
-                <span class="silver-text">
-                    Dua Web Sinyal Ini
-                </span>
+            <!-- SLIDE 2 -->
+            <div class="slide-item">
+
+                <!-- DASH FLOW DI ATAS SLIDE 2 -->
+                <div class="dashboard-preview">
+                    <img src="dashflow.png" alt="Dash Flow">
+                </div>
+
+                <!-- SLIDE 2 DI BAWAH -->
+                <div class="slide-preview">
+                    <img src="slide2.png" alt="Aurion Flow Preview">
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- RIGHT LOGIN -->
+    <div class="login-side w-full md:flex-1 flex flex-col justify-center px-8 md:px-12">
+
+        <!-- LOGO -->
+        <img
+            src="logo.png"
+            alt="Aurion Logo"
+            class="login-logo"
+        >
+
+        <!-- WELCOME -->
+        <div class="mb-8 text-center">
+
+            <p class="welcome-text">
+                Welcome to Aurion
+            </p>
+
+            <h1 class="text-3xl md:text-[34px] font-semibold tracking-tight mb-3">
+                Log in to your account
             </h1>
 
-            <p class="intro-description">
-                Halaman ini dibuat untuk memperkenalkan dua web sinyal
-                yang punya cara baca pasar berbeda: Aurion dengan
-                pendekatan analisis teknikal dan Aurion Flow dengan
-                pendekatan orderflow. Keduanya dipisah supaya kamu
-                bisa memilih cara analisis yang paling pas buatmu.
-            </p>
-
-            <p class="intro-note">
-                Di bawah ini kita bahas satu per satu agar fungsi
-                dan tampilan tiap web terlihat jelas.
-            </p>
-
-            <div class="button-group">
-                <a href="#aurion" class="btn btn-primary">
-                    Lihat Pembahasan Aurion →
-                </a>
-
-                <a href="#aurion-flow" class="btn btn-secondary">
-                    Lihat Pembahasan Aurion Flow →
-                </a>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- ==================================
-     BAGIAN 2: AURION
-=================================== -->
-
-<section class="platform-section" id="aurion">
-    <div class="container">
-
-        <div class="platform-heading">
-
-            <div class="section-label">
-                01 / AURION • METODE TEKNIKAL
-            </div>
-
-            <h2>
-                Aurion:
-                <span class="silver-text">
-                    Sinyal Teknikal Berbasis ICT, MSNR & Alchemist
-                </span>
-            </h2>
-
-            <p class="platform-description">
-                Aurion menyusun sinyal teknikal dengan menggabungkan
-                logika ICT, MSNR (Malaysian Support & Resistance),
-                dan Alchemist. Pendekatan ini memetakan struktur harga,
-                area kunci, dan zona validasi agar arah pergerakan serta
-                titik pantau terlihat lebih terarah dan rapi di grafik.
+            <p class="text-sm text-gray-400 leading-relaxed">
+                Access your Aurion Website.
             </p>
 
         </div>
 
-        <ul class="feature-list">
 
-            <li>
-                Memadukan pembacaan struktur & likuiditas ICT dengan
-                pemetaan level MSNR dan logika Alchemist.
-            </li>
+        <!-- FORM -->
+        <form id="loginForm" class="flex flex-col gap-4">
 
-            <li>
-                Menyajikan zona perhatian, arah skenario, dan acuan
-                analisis yang bersih tanpa menumpuk indikator berlebih.
-            </li>
+            <!-- USERNAME / EMAIL -->
+            <div class="custom-input rounded-xl flex items-center px-4 py-3.5 gap-3">
 
-            <li>
-                Cocok untuk kamu yang membaca pergerakan harga melalui
-                level kunci, struktur, dan konfirmasi teknikal.
-            </li>
+                <i data-lucide="user" class="w-4 h-4 text-gray-500 flex-shrink-0"></i>
 
-        </ul>
-
-
-        <!--
-            GAMBAR PREVIEW AURION
-
-            Letakkan file p1.png dan p2.png
-            dalam folder yang sama dengan index.html.
-
-            Jika ingin mengganti gambar, ubah nilai src
-            pada masing-masing tag img.
-        -->
-
-        <div class="preview-area">
-
-            <div class="preview-heading">
-                AURION — PLATFORM PREVIEW
-            </div>
-
-            <div class="preview-grid">
-
-                <div class="preview-card">
-                    <img src="p1.png" alt="Preview Web Aurion - Tampilan 1">
-
-                    <div class="preview-caption">
-                        AURION / PLATFORM INTERFACE 01
-                    </div>
-                </div>
-
-                <div class="preview-card">
-                    <img src="p2.png" alt="Preview Web Aurion - Tampilan 2">
-
-                    <div class="preview-caption">
-                        AURION / PLATFORM INTERFACE 02
-                    </div>
-                </div>
+                <input
+                    type="text"
+                    id="identifier"
+                    placeholder="Username or Email"
+                    autocomplete="username"
+                    required
+                >
 
             </div>
-        </div>
 
 
-        <div class="section-navigation">
-            <a href="#aurion-flow" class="btn btn-outline">
-                Lanjut ke Aurion Flow ↓
+            <!-- PASSWORD -->
+            <div class="custom-input rounded-xl flex items-center px-4 py-3.5 gap-3">
+
+                <i data-lucide="lock" class="w-4 h-4 text-gray-500 flex-shrink-0"></i>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="button" id="togglePassword" class="text-gray-500 hover:text-gray-900 flex-shrink-0">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+
+            </div>
+
+
+            <!-- ERROR -->
+            <p id="errorMsg" class="text-red-400 text-xs text-center hidden"></p>
+
+
+            <!-- LOGIN -->
+            <button
+                type="submit"
+                id="submitBtn"
+                class="login-button w-full rounded-xl py-3.5 mt-2 font-semibold text-sm flex items-center justify-center gap-2">
+
+                <span>Login</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+
+            </button>
+
+        </form>
+
+
+        <!-- SIGN UP -->
+        <p class="text-center text-xs text-gray-500 mt-8">
+            Don't have an account?
+            <a href="signup.html" class="text-white hover:underline font-semibold">
+                Sign Up
             </a>
-        </div>
+        </p>
 
     </div>
-</section>
+</div>
 
 
-<!-- ==================================
-     BAGIAN 3: AURION FLOW
-=================================== -->
+<!-- WORKSPACE MODAL -->
+<div id="workspaceModal"
+     class="fixed inset-0 z-[200] flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
 
-<section class="platform-section" id="aurion-flow">
-    <div class="container">
+    <div class="bg-[#0a0a0a] border border-white/10 rounded-2xl w-full max-w-3xl p-6 md:p-8 relative shadow-2xl">
 
-        <div class="platform-heading">
+        <!-- CLOSE -->
+        <button
+            type="button"
+            onclick="document.getElementById('workspaceModal').classList.add('hidden')"
+            class="absolute top-4 right-4 p-2 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition">
 
-            <div class="section-label">
-                02 / AURION FLOW • METODE ORDERFLOW
-            </div>
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
 
-            <h2>
-                Aurion Flow:
-                <span class="silver-text">
-                    Baca Arus Pesanan & Likuiditas
-                </span>
+        <!-- TITLE -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-white mb-1">
+                Select Workspace
             </h2>
 
-            <p class="platform-description">
-                Aurion Flow memantau dinamika transaksi di balik
-                pergerakan harga secara langsung—mulai dari CVD sesi,
-                imbalance order book, dinding bid/ask terbesar,
-                HVN / Volume Profile, hingga DOM 10 level dan deteksi
-                absorpsi. Sinyalnya juga disusun dengan filter gaya
-                (Instan, Scalp, Intra, Swing), alasan entry,
-                dan rekap yang transparan.
+            <p class="text-sm text-gray-400">
+                Choose your preferred workspace to continue
             </p>
-
         </div>
 
-        <ul class="feature-list">
 
-            <li>
-                Pantau CVD sesi lintas timeframe, imbalance,
-                dan dinding terbesar.
-            </li>
+        <!-- WORKSPACES -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-            <li>
-                Baca Volume Profile / HVN (POC, VAH, VAL),
-                DOM 10 level, absorpsi, dan alert.
-            </li>
+            <!-- PRIME -->
+            <div
+                onclick="window.location.href='https://saintdwish.github.io/dashboard.html'"
+                class="workspace-card group bg-gradient-to-b from-[#1a1508] to-[#0a0a0a] border border-yellow-500/30 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer hover:border-yellow-500 hover:shadow-[0_0_25px_rgba(234,179,8,0.12)]">
 
-            <li>
-                Dilengkapi halaman Signal dengan filter gaya trading,
-                alasan entry, dan rekap.
-            </li>
-
-        </ul>
-
-
-        <!--
-            GAMBAR PREVIEW AURION FLOW
-
-            Letakkan file f1.png dan f2.png
-            dalam folder yang sama dengan index.html.
-
-            Untuk mengganti gambar, cukup ubah nilai src.
-        -->
-
-        <div class="preview-area">
-
-            <div class="preview-heading">
-                AURION FLOW — PLATFORM PREVIEW
-            </div>
-
-            <div class="preview-grid">
-
-                <div class="preview-card">
-                    <img src="f1.png" alt="Preview Web Aurion Flow - Tampilan 1">
-
-                    <div class="preview-caption">
-                        AURION FLOW / ORDERFLOW INTERFACE 01
-                    </div>
+                <div class="w-full h-36 flex items-center justify-center mb-4">
+                    <img
+                        src="logoprime.png"
+                        alt="Aurion Prime"
+                        class="max-h-full max-w-[200px] object-contain">
                 </div>
 
-                <div class="preview-card">
-                    <img src="f2.png" alt="Preview Web Aurion Flow - Tampilan 2">
+                <p class="text-sm text-gray-400 mb-6 flex-grow">
+                    Technical Analysis &<br>
+                    Market Structure
+                </p>
 
-                    <div class="preview-caption">
-                        AURION FLOW / ORDERFLOW INTERFACE 02
-                    </div>
+                <div class="w-full py-2.5 rounded-full border border-yellow-500/50 text-yellow-500 font-medium text-sm group-hover:bg-yellow-500 group-hover:text-black transition">
+                    Select Aurion Prime →
+                </div>
+            </div>
+
+
+            <!-- FLOW -->
+            <div
+                onclick="window.location.href='https://saintdwish.github.io/aurionflow/'"
+                class="workspace-card group bg-gradient-to-b from-[#111111] to-[#0a0a0a] border border-gray-500/30 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer hover:border-gray-300 hover:shadow-[0_0_25px_rgba(255,255,255,0.08)]">
+
+                <div class="w-full h-36 flex items-center justify-center mb-4">
+                    <img
+                        src="logoflow.png"
+                        alt="Aurion Flow"
+                        class="max-h-full max-w-[200px] object-contain">
                 </div>
 
+                <p class="text-sm text-gray-400 mb-6 flex-grow">
+                    Orderflow Data &<br>
+                    Institutional Liquidity
+                </p>
+
+                <div class="w-full py-2.5 rounded-full border border-gray-500/50 text-gray-300 font-medium text-sm group-hover:bg-white group-hover:text-black transition">
+                    Select Aurion Flow →
+                </div>
             </div>
+
         </div>
-
-
-        <div class="section-navigation">
-            <a href="langganan.html" class="btn btn-outline">
-                Lihat Info Langganan ↓
-            </a>
-        </div>
-
     </div>
-</section>
+</div>
 
-
-<!-- ==================================
-     BAGIAN 4: LANGGANAN
-=================================== -->
-
-<section class="subscription" id="langganan">
-
-    <div class="container">
-
-        <div class="subscription-card">
-
-            <div class="section-label">
-                ACCESS YOUR PLATFORM
-            </div>
-
-            <h2>
-                Informasi <span class="silver-text">Langganan</span>
-            </h2>
-
-            <p>
-                Akses Aurion maupun Aurion Flow melalui akun yang
-                telah kamu daftarkan. Mulai dengan membuat akun baru
-                atau login jika kamu sudah memiliki akses.
-                Pilih platform analisis yang ingin kamu gunakan
-                dan jelajahi fitur yang tersedia.
-            </p>
-
-            <div class="button-group">
-
-                <a href="langganan.html" class="btn btn-primary">
-                    Get Started ↗
-                </a>
-
-                <a href="login.html" class="btn btn-secondary">
-                    Login →
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-</main>
-
-
-<!-- ==================================
-     FOOTER
-=================================== -->
-
-<footer>
-    <div class="container">
-
-        <div class="footer-content">
-
-            <div class="footer-logo">
-                AURION
-                <span>TRADE • ANALYZE • GROW</span>
-            </div>
-
-            <p class="disclaimer">
-                Seluruh informasi dan sinyal pada Aurion maupun
-                Aurion Flow ditujukan sebagai referensi analisis
-                dan edukasi pasar, bukan saran finansial atau
-                jaminan hasil.
-            </p>
-
-        </div>
-
-    </div>
-</footer>
-
-
-<!-- ==================================
-     MOBILE NAVIGATION
-=================================== -->
 
 <script>
-const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
+lucide.createIcons();
 
-menuToggle.addEventListener("click", function() {
+/* =========================================
+   AUTO SLIDER
+========================================= */
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide-item');
 
-    navMenu.classList.toggle("active");
+if (slides.length > 1) {
+    setInterval(() => {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }, 5000);
+}
 
-    const isOpen = navMenu.classList.contains("active");
 
-    menuToggle.innerHTML = isOpen ? "✕" : "☰";
-    menuToggle.setAttribute("aria-expanded", isOpen);
+/* =========================================
+   PASSWORD TOGGLE
+========================================= */
+document.getElementById('togglePassword').addEventListener('click', function() {
+    const passwordInput = document.getElementById('password');
+    const icon = this.querySelector('i');
 
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+    } else {
+        passwordInput.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+    }
+
+    lucide.createIcons();
 });
 
-// Tutup menu setelah memilih navigasi
-document.querySelectorAll("#navMenu a").forEach(link => {
 
-    link.addEventListener("click", function() {
+/* =========================================
+   LOGIN API
+========================================= */
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
 
-        navMenu.classList.remove("active");
-        menuToggle.innerHTML = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
+    const identifier = document.getElementById('identifier').value.trim();
+    const password = document.getElementById('password').value;
+    const btn = document.getElementById('submitBtn');
+    const errMsg = document.getElementById('errorMsg');
 
-    });
+    errMsg.classList.add('hidden');
+    errMsg.textContent = '';
 
+    const originalHTML = btn.innerHTML;
+
+    btn.disabled = true;
+    btn.innerHTML = '<i data-lucide="loader-circle" class="w-4 h-4 animate-spin"></i> Processing...';
+    lucide.createIcons();
+
+    // URL NGROK - SAMA DENGAN LOGIN YANG SUDAH BERHASIL
+    const API_URL_VPS = "https://enviable-umbilical-erupt.ngrok-free.dev";
+
+    try {
+        const response = await fetch(`${API_URL_VPS}/api/login`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'ngrok-skip-browser-warning': 'true'
+            },
+            body: JSON.stringify({
+                email: identifier,
+                password: password
+            })
+        });
+
+        // Baca response sebagai text terlebih dahulu
+        const textData = await response.text();
+        let data;
+
+        try {
+            data = JSON.parse(textData);
+        } catch (parseError) {
+            console.error('Response bukan JSON:', textData);
+            throw new Error('Server mengirim respons bukan JSON. Periksa koneksi Ngrok/server.');
+        }
+
+        if (!response.ok) {
+            throw new Error(data.message || `HTTP Error ${response.status}`);
+        }
+
+        if (data.status === 'success') {
+
+            // Simpan format session yang kompatibel
+            localStorage.setItem('sdw_token', data.token);
+            localStorage.setItem('db_user', data.user?.username || identifier);
+            localStorage.setItem('db_email', data.user?.email || identifier);
+            localStorage.setItem('db_role', data.user?.role || '');
+
+            // Simpan format sesi AURION
+            localStorage.setItem('aurion_token', data.token);
+            localStorage.setItem('aurion_user', JSON.stringify(data.user || {}));
+
+            // Tampilkan pemilihan workspace
+            document.getElementById('workspaceModal').classList.remove('hidden');
+
+        } else {
+            errMsg.textContent = data.message || 'Username/email atau password salah.';
+            errMsg.classList.remove('hidden');
+        }
+
+    } catch (error) {
+        console.error('Login error:', error);
+
+        errMsg.textContent = error.message || 'Gagal terhubung ke server.';
+        errMsg.classList.remove('hidden');
+
+    } finally {
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+        lucide.createIcons();
+    }
 });
 </script>
 

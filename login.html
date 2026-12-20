@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -419,7 +418,7 @@ body {
 <div id="workspaceModal"
      class="fixed inset-0 z-[200] flex items-center justify-center bg-black/85 backdrop-blur-md hidden px-4">
 
-    <div class="bg-[#0a0a0a] border border-white/10 rounded-2xl w-full max-w-3xl p-6 md:p-8 relative shadow-2xl">
+    <div class="bg-[#0a0a0a] border border-white/10 rounded-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto p-5 md:p-8 relative shadow-2xl">
 
         <!-- CLOSE -->
         <button
@@ -431,34 +430,42 @@ body {
         </button>
 
         <!-- TITLE -->
-        <div class="mb-8">
-            <h2 class="text-2xl font-bold text-white mb-1">
+        <div class="mb-7 pr-10">
+            <p class="text-[10px] tracking-[0.28em] uppercase text-gray-500 font-semibold mb-2">
+                AURION ECOSYSTEM
+            </p>
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">
                 Select Workspace
             </h2>
 
-            <p class="text-sm text-gray-400">
-                Choose your preferred workspace to continue
+            <p class="text-sm text-gray-400 leading-relaxed">
+                Choose the workspace that fits your trading workflow.
+                Each platform is built for a different part of your market process.
             </p>
         </div>
 
 
         <!-- WORKSPACES -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
 
-            <!-- PRIME -->
+            <!-- AURION PRIME -->
             <div
                 onclick="window.location.href='https://saintdwish.github.io/dashboard.html'"
-                class="workspace-card group bg-gradient-to-b from-[#1a1508] to-[#0a0a0a] border border-yellow-500/30 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer hover:border-yellow-500 hover:shadow-[0_0_25px_rgba(234,179,8,0.12)]">
+                role="link"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='https://saintdwish.github.io/dashboard.html'}"
+                class="workspace-card group bg-gradient-to-b from-[#1a1508] to-[#0a0a0a] border border-yellow-500/30 rounded-2xl p-5 md:p-6 flex flex-col items-center text-center cursor-pointer hover:border-yellow-500 hover:shadow-[0_0_25px_rgba(234,179,8,0.12)]">
 
-                <div class="w-full h-36 flex items-center justify-center mb-4">
+                <div class="w-full h-28 md:h-32 flex items-center justify-center mb-3">
                     <img
                         src="logoprime.png"
-                        alt="Aurion Prime"
-                        class="max-h-full max-w-[200px] object-contain">
+                        alt="Aurion Prime Logo"
+                        class="max-h-full max-w-[190px] object-contain">
                 </div>
 
-                <p class="text-sm text-gray-400 mb-6 flex-grow">
-                    Technical Analysis &<br>
+                <h3 class="text-base font-semibold text-white mb-1">Aurion Prime</h3>
+                <p class="text-xs text-gray-400 mb-5 flex-grow leading-relaxed">
+                    Technical Analysis &amp;<br>
                     Market Structure
                 </p>
 
@@ -468,25 +475,83 @@ body {
             </div>
 
 
-            <!-- FLOW -->
+            <!-- AURION FLOW -->
             <div
                 onclick="window.location.href='https://saintdwish.github.io/aurionflow/'"
-                class="workspace-card group bg-gradient-to-b from-[#111111] to-[#0a0a0a] border border-gray-500/30 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer hover:border-gray-300 hover:shadow-[0_0_25px_rgba(255,255,255,0.08)]">
+                role="link"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='https://saintdwish.github.io/aurionflow/'}"
+                class="workspace-card group bg-gradient-to-b from-[#111820] to-[#0a0a0a] border border-sky-400/30 rounded-2xl p-5 md:p-6 flex flex-col items-center text-center cursor-pointer hover:border-sky-300 hover:shadow-[0_0_25px_rgba(56,189,248,0.10)]">
 
-                <div class="w-full h-36 flex items-center justify-center mb-4">
+                <div class="w-full h-28 md:h-32 flex items-center justify-center mb-3">
                     <img
                         src="logoflow.png"
-                        alt="Aurion Flow"
-                        class="max-h-full max-w-[200px] object-contain">
+                        alt="Aurion Flow Logo"
+                        class="max-h-full max-w-[190px] object-contain">
                 </div>
 
-                <p class="text-sm text-gray-400 mb-6 flex-grow">
-                    Orderflow Data &<br>
+                <h3 class="text-base font-semibold text-white mb-1">Aurion Flow</h3>
+                <p class="text-xs text-gray-400 mb-5 flex-grow leading-relaxed">
+                    Order Flow Data &amp;<br>
                     Institutional Liquidity
                 </p>
 
-                <div class="w-full py-2.5 rounded-full border border-gray-500/50 text-gray-300 font-medium text-sm group-hover:bg-white group-hover:text-black transition">
+                <div class="w-full py-2.5 rounded-full border border-sky-400/40 text-sky-200 font-medium text-sm group-hover:bg-sky-200 group-hover:text-black transition">
                     Select Aurion Flow →
+                </div>
+            </div>
+
+
+            <!-- AURION REPLAY -->
+            <div
+                onclick="window.location.href='https://saintdwish.github.io/Aurionreplay/'"
+                role="link"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='https://saintdwish.github.io/Aurionreplay/'}"
+                class="workspace-card group bg-gradient-to-b from-[#171717] to-[#0a0a0a] border border-violet-400/30 rounded-2xl p-5 md:p-6 flex flex-col items-center text-center cursor-pointer hover:border-violet-300 hover:shadow-[0_0_25px_rgba(167,139,250,0.10)]">
+
+                <div class="w-full h-28 md:h-32 flex items-center justify-center mb-3">
+                    <img
+                        src="logoreplay.png"
+                        alt="Aurion Replay Logo"
+                        class="max-h-full max-w-[190px] object-contain">
+                </div>
+
+                <h3 class="text-base font-semibold text-white mb-1">Aurion Replay</h3>
+                <p class="text-xs text-gray-400 mb-5 flex-grow leading-relaxed">
+                    Historical Chart Replay &amp;<br>
+                    Market Practice
+                </p>
+
+                <div class="w-full py-2.5 rounded-full border border-violet-400/40 text-violet-200 font-medium text-sm group-hover:bg-violet-200 group-hover:text-black transition">
+                    Select Aurion Replay →
+                </div>
+            </div>
+
+
+            <!-- AURION JOURNAL -->
+            <div
+                onclick="window.location.href='https://saintdwish.github.io/aurionjournal/'"
+                role="link"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='https://saintdwish.github.io/aurionjournal/'}"
+                class="workspace-card group bg-gradient-to-b from-[#171717] to-[#0a0a0a] border border-emerald-400/30 rounded-2xl p-5 md:p-6 flex flex-col items-center text-center cursor-pointer hover:border-emerald-300 hover:shadow-[0_0_25px_rgba(52,211,153,0.10)]">
+
+                <div class="w-full h-28 md:h-32 flex items-center justify-center mb-3">
+                    <img
+                        src="logojournal.png"
+                        alt="Aurion Journal Logo"
+                        class="max-h-full max-w-[190px] object-contain">
+                </div>
+
+                <h3 class="text-base font-semibold text-white mb-1">Aurion Journal</h3>
+                <p class="text-xs text-gray-400 mb-5 flex-grow leading-relaxed">
+                    Trading Journal &amp;<br>
+                    Performance Review
+                </p>
+
+                <div class="w-full py-2.5 rounded-full border border-emerald-400/40 text-emerald-200 font-medium text-sm group-hover:bg-emerald-200 group-hover:text-black transition">
+                    Select Aurion Journal →
                 </div>
             </div>
 

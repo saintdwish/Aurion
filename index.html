@@ -595,6 +595,462 @@ footer {
         width: 100%;
     }
 }
+
+/* =========================================
+   VISUAL REFINEMENT — EDITORIAL / LUXURY
+   ========================================= */
+
+.nav-container {
+    max-width: 1320px;
+    padding-top: 17px;
+    padding-bottom: 17px;
+}
+
+.nav-menu {
+    gap: 27px;
+}
+
+.nav-menu .get-started {
+    padding: 12px 24px;
+    border-radius: 5px;
+    letter-spacing: .01em;
+    box-shadow: 0 5px 22px rgba(220,230,240,.08);
+}
+
+.nav-menu .get-started::after {
+    content: none;
+}
+
+section {
+    position: relative;
+}
+
+.intro {
+    min-height: 720px;
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.intro::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: min(760px, 90vw);
+    height: min(760px, 90vw);
+    border: 1px solid rgba(210,220,230,.07);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    box-shadow:
+        0 0 0 55px rgba(210,220,230,.012),
+        0 0 0 110px rgba(210,220,230,.009),
+        0 0 100px rgba(190,205,220,.06);
+    pointer-events: none;
+}
+
+.intro::after {
+    content: "A";
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    color: rgba(220,225,230,.025);
+    font-size: clamp(280px, 43vw, 570px);
+    font-weight: 800;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.intro-content {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.intro-kicker {
+    color: #89919a;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .32em;
+    margin-bottom: 24px;
+}
+
+.intro .section-label {
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.intro .section-label::before {
+    width: 28px;
+}
+
+.intro h1 {
+    max-width: 900px;
+    font-size: clamp(48px,7.5vw,88px);
+    letter-spacing: -.065em;
+    line-height: 1.02;
+}
+
+.intro h1 .silver-text {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: .72em;
+    letter-spacing: -.055em;
+}
+
+.intro-description {
+    max-width: 760px;
+    margin: 30px auto 0;
+    font-size: 14px;
+    line-height: 2.05;
+    text-align: center;
+    text-wrap: pretty;
+}
+
+.intro-note {
+    margin-top: 28px;
+    color: #d7dce1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.intro .button-group {
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.btn {
+    min-height: 46px;
+    padding: 13px 23px;
+    border-radius: 5px;
+    letter-spacing: .015em;
+}
+
+.btn-primary {
+    box-shadow: 0 8px 28px rgba(220,230,240,.08);
+}
+
+.platform-section {
+    padding: 112px 0;
+    overflow: hidden;
+}
+
+.platform-section .container {
+    position: relative;
+}
+
+.platform-heading {
+    max-width: 860px;
+    margin-bottom: 36px;
+}
+
+.platform-heading .section-label {
+    margin-bottom: 19px;
+}
+
+.platform-heading h2 {
+    font-size: clamp(32px,4.3vw,50px);
+    line-height: 1.12;
+    letter-spacing: -.055em;
+}
+
+.platform-description {
+    max-width: 760px;
+    font-size: 13px;
+    line-height: 2.05;
+}
+
+/* Alternating alignment gives each product its own rhythm. */
+#aurion .platform-heading,
+#aurion .platform-description {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#aurion .platform-heading .section-label {
+    justify-content: center;
+}
+
+#aurion .feature-list {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    max-width: none;
+    margin: 42px 0 0;
+    gap: 13px;
+}
+
+#aurion .feature-list li,
+#aurion-flow .feature-list li,
+#aurion-replay .feature-list li,
+#aurion-journal .feature-list li {
+    display: block;
+    padding: 21px 20px;
+    min-height: 125px;
+    border: 1px solid rgba(210,220,230,.11);
+    border-radius: 9px;
+    background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    color: #c4cbd1;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+#aurion .feature-list li::before,
+#aurion-flow .feature-list li::before,
+#aurion-replay .feature-list li::before,
+#aurion-journal .feature-list li::before {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 0;
+    margin: 0 0 17px;
+    background: #cbd1d7;
+}
+
+#aurion-flow .platform-heading {
+    max-width: 760px;
+    margin-left: auto;
+    text-align: right;
+}
+
+#aurion-flow .platform-heading .section-label {
+    justify-content: flex-end;
+}
+
+#aurion-flow .platform-description {
+    margin-left: auto;
+}
+
+#aurion-flow .feature-list {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    max-width: none;
+    margin-left: auto;
+}
+
+#aurion-flow .feature-list li {
+    background: linear-gradient(145deg,rgba(110,180,220,.055),rgba(255,255,255,.012));
+}
+
+#aurion-flow .feature-list li::before {
+    background: #8cc9e8;
+}
+
+#aurion-replay .platform-heading,
+#aurion-replay .platform-description,
+#aurion-replay .feature-list {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+#aurion-replay .platform-heading .section-label {
+    justify-content: center;
+}
+
+#aurion-replay .feature-list {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    max-width: none;
+}
+
+#aurion-replay .feature-list li::before {
+    background: #e0e3e7;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#aurion-journal .platform-heading {
+    max-width: 780px;
+}
+
+#aurion-journal .feature-list {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    max-width: none;
+}
+
+#aurion-journal .feature-list li {
+    background: linear-gradient(145deg,rgba(150,110,210,.06),rgba(255,255,255,.012));
+}
+
+#aurion-journal .feature-list li::before {
+    background: #b9a1e8;
+}
+
+.preview-area {
+    margin-top: 52px;
+    padding: 22px;
+    border: 1px solid rgba(210,220,230,.10);
+    border-radius: 13px;
+    background: rgba(7,9,11,.42);
+}
+
+.preview-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    letter-spacing: .22em;
+}
+
+.preview-heading::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: rgba(210,220,230,.12);
+}
+
+.preview-grid {
+    gap: 16px;
+}
+
+.preview-card {
+    border-radius: 8px;
+    background: rgba(255,255,255,.025);
+}
+
+.preview-card img {
+    min-height: 210px;
+}
+
+.preview-caption {
+    letter-spacing: .16em;
+    font-size: 9px;
+}
+
+.section-navigation {
+    justify-content: center;
+}
+
+.section-navigation .btn {
+    min-width: 210px;
+}
+
+.subscription {
+    padding: 120px 0;
+}
+
+.subscription-card {
+    max-width: 930px;
+    margin: 0 auto;
+    padding: 78px 55px;
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 50% 0%,rgba(220,230,240,.09),transparent 55%),
+        linear-gradient(145deg,rgba(255,255,255,.045),transparent 60%),
+        rgba(12,14,16,.9);
+}
+
+.subscription-card .section-label {
+    justify-content: center;
+}
+
+.subscription-card .section-label::before {
+    display: none;
+}
+
+.subscription-card h2 {
+    font-size: clamp(34px,5vw,54px);
+}
+
+.subscription-card p {
+    max-width: 670px;
+}
+
+.subscription-card .button-group {
+    gap: 14px;
+}
+
+footer {
+    padding: 42px 0;
+}
+
+@media(max-width:768px) {
+    .intro {
+        min-height: auto;
+        padding: 100px 0 85px;
+    }
+
+    .intro-kicker {
+        font-size: 8px;
+        letter-spacing: .2em;
+        line-height: 1.8;
+    }
+
+    .intro-description {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .intro-note {
+        font-size: 9px;
+        line-height: 1.8;
+    }
+
+    .intro .button-group {
+        width: 100%;
+    }
+
+    .intro .button-group .btn {
+        width: 100%;
+    }
+
+    .platform-section {
+        padding: 78px 0;
+    }
+
+    #aurion .feature-list,
+    #aurion-flow .feature-list,
+    #aurion-replay .feature-list,
+    #aurion-journal .feature-list {
+        grid-template-columns: 1fr;
+    }
+
+    #aurion-flow .platform-heading,
+    #aurion-flow .platform-description {
+        text-align: left;
+        margin-left: 0;
+    }
+
+    #aurion-flow .platform-heading .section-label {
+        justify-content: flex-start;
+    }
+
+    .feature-list li {
+        min-height: auto !important;
+    }
+
+    .preview-area {
+        padding: 13px;
+        margin-top: 35px;
+    }
+
+    .preview-card img {
+        min-height: 150px;
+    }
+
+    .subscription-card {
+        padding: 48px 22px;
+    }
+}
+
+@media(max-width:420px) {
+    .intro h1 {
+        font-size: 43px;
+    }
+
+    .intro h1 .silver-text {
+        font-size: .68em;
+    }
+
+    .intro .button-group {
+        flex-direction: column;
+    }
+}
+
 </style>
 </head>
 
@@ -625,7 +1081,7 @@ footer {
             <a href="#aurion-journal">Journal</a>
             <a href="langganan.html">Langganan</a>
             <a href="login.html" class="login">Login</a>
-            <a href="signup.html" class="get-started">Get Started ↗</a>
+            <a href="signup.html" class="get-started">Get Started</a>
         </nav>
 
     </div>
@@ -642,6 +1098,8 @@ footer {
     <div class="container">
 
         <div class="intro-content">
+
+            <div class="intro-kicker">INDEPENDENT TOOLS. ONE TRADING ECOSYSTEM.</div>
 
             <div class="section-label">
                 TECHNICAL • ORDER FLOW • REPLAY • JOURNAL 
@@ -1044,11 +1502,11 @@ footer {
             <div class="button-group">
 
                 <a href="signup.html" class="btn btn-primary">
-                    Get Started ↗
+                    Get Started
                 </a>
 
                 <a href="login.html" class="btn btn-secondary">
-                    Login →
+                    Login
                 </a>
 
             </div>
